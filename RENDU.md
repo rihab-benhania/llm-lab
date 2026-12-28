@@ -1,0 +1,325 @@
+# RENDU — Évaluation LLM Lab
+
+- **Nom et prénom** : Rihab BEN HANIA
+- **Classe** : _à compléter_
+- **Matière** : Déploiement de modèle IA
+- **Dépôt** : https://github.com/rihab-benhania/llm-lab
+- **Voie choisie en partie 6** : _A ou B, à compléter_
+
+## Suivi
+
+- [ ] Étape 1 — Repartir de zéro
+- [ ] Étape 2 — Lab 4 : CloudFormation
+- [ ] Étape 3 — Lab 5 : pipeline CI/CD
+- [ ] Étape 4 — Lab 6 : modèle affiné
+- [ ] Étape 5 — Lab 7 : RAG
+- [ ] Parties 1 et 2 — Registre S3 et modèle v1
+- [ ] Parties 3 à 5 — Déploiement de v1 par le pipeline
+- [ ] Parties 6 et 7 — Version v2 et retour arrière
+- [ ] Partie 8 — Interface personnalisée
+- [ ] Partie 9 — Questions de synthèse
+- [ ] Bonus A (facultatif)
+- [ ] Bonus B (facultatif, voie A seulement)
+
+---
+
+# Partie obligatoire
+
+## Étape 1 — Repartir de zéro
+
+Sortie des trois commandes de vérification (1.4) :
+
+```
+(coller ici la sortie)
+```
+
+## Étape 2 — Lab 4 : CloudFormation
+
+**Sortie de `describe-stacks`** (tâche 1) :
+
+```
+(coller ici la sortie : InstanceId et Url)
+```
+
+**L'interface répond à une question** (tâche 2) :
+
+> 📸 _capture ici_
+
+### Question de la tâche 3
+
+**1. Dans `UserData`, à quoi sert la ligne `until docker compose exec -T ollama ollama list; do sleep 2; done` ?**
+
+_Ma réponse :_
+
+### Questions de synthèse du Lab 4
+
+**1. Le modèle ne crée aucun rôle IAM. Pourquoi, dans le Learner Lab ?**
+
+_Ma réponse :_
+
+**2. Le code d'accès est déclaré `NoEcho`. Que cache cette option, et que ne cache-t-elle pas ? (Indice : `sudo cat /opt/llm/.env` sur l'instance.)**
+
+_Ma réponse :_
+
+**3. Citez deux avantages d'une pile par rapport à une installation faite à la main.**
+
+_Ma réponse :_
+
+## Étape 3 — Lab 5 : pipeline CI/CD
+
+**Historique de l'onglet Actions**, avec l'exécution rouge de la tâche 4 et les exécutions vertes :
+
+> 📸 _capture ici_
+
+**Détail de l'exécution rouge** (`test` en échec, `deploy` ignoré) :
+
+> 📸 _capture ici_
+
+### Questions de synthèse du Lab 5
+
+**1. Quelle étape du pipeline est de l'intégration continue, laquelle du déploiement continu ?**
+
+_Ma réponse :_
+
+**2. Pourquoi ne pas avoir collé les identifiants AWS du Learner Lab dans les secrets GitHub ?**
+
+_Ma réponse :_
+
+**3. La dernière étape interroge `/api/health`. Que se passerait-il sans elle si le conteneur ne démarrait pas ?**
+
+_Ma réponse :_
+
+## Étape 4 — Lab 6 : modèle affiné
+
+**En-tête « eps-assistant · modèle prêt »** :
+
+> 📸 _capture ici_
+
+**Les deux lignes de rappel** (tâche 5) :
+
+```
+(coller ici les deux lignes de evaluer.py)
+```
+
+### Questions de synthèse du Lab 6
+
+**1. Pourquoi évaluer sur des formulations différentes de celles de l'entraînement ?**
+
+_Ma réponse :_
+
+**2. Le modèle affiné pèse 2 Go, comme le modèle de base, et répond à la même vitesse. Pourquoi ?**
+
+_Ma réponse :_
+
+**3. Où sont rangés le modèle et le choix du modèle : dans l'image ECR, sur le disque de l'instance, ou dans le dépôt GitHub ? Que se passe-t-il si la pile CloudFormation est recréée ?**
+
+_Ma réponse :_
+
+**4. Les frais changeront l'an prochain. Que faudra-t-il refaire ? Citez une approche qui éviterait de réentraîner le modèle.**
+
+_Ma réponse :_
+
+## Étape 5 — Lab 7 : RAG
+
+**Une réponse avec sa ligne « Sources »** (tâche 5) :
+
+> 📸 _capture ici_
+
+**Mes quatre rappels** (tâche 6) :
+
+| Modèle | Sans RAG | Avec RAG |
+| --- | --- | --- |
+| `llama3.2:3b` (origine) | … % | … % |
+| `eps-assistant` (affiné) | … % | … % |
+
+**Réponse sur la session TEF Canada**, après le commit de `connaissances.md` (tâche 7) :
+
+> 📸 _capture ici_
+
+### Questions de la tâche 1 (lecture de `app/main.py`)
+
+**1. Quelle opération mathématique mesure la proximité entre la question et un passage ?**
+
+_Ma réponse :_
+
+**2. À quel endroit les passages sont-ils ajoutés aux messages envoyés au modèle ?**
+
+_Ma réponse :_
+
+**3. Que se passe-t-il si aucun passage ne dépasse le seuil ?**
+
+_Ma réponse :_
+
+### Questions de synthèse du Lab 7
+
+**1. Comparez le fine-tuning du Lab 6 et le RAG : que faut-il refaire quand les frais changent ? Lequel des deux permet de citer ses sources ?**
+
+_Ma réponse :_
+
+**2. À quoi sert le seuil de 0,45 ? Que se passerait-il avec un seuil de 0 ? Avec un seuil de 0,9 ?**
+
+_Ma réponse :_
+
+**3. L'application ne cherche qu'à partir de la dernière question. Que se passe-t-il si l'on demande « Combien coûte le cycle ingénieur ? », puis « Et pour un étudiant étranger ? » ? Comment l'améliorer ?**
+
+_Ma réponse :_
+
+**4. Demandez « Est-ce qu'il y a un internat à l'EPS ? ». Aucun passage n'en parle, et pourtant le modèle peut inventer. Pourquoi la consigne ne suffit-elle pas ?**
+
+_Ma réponse :_
+
+---
+
+# Évaluation
+
+## Partie 1 — Registre de modèles dans S3
+
+Sortie de `get-bucket-versioning` :
+
+```
+(coller ici la sortie)
+```
+
+## Partie 2 — Publication de la version v1
+
+Sortie de `aws s3 ls` :
+
+```
+(coller ici la sortie)
+```
+
+## Partie 4 — Questions sur le script de déploiement
+
+**1. Pourquoi le script ne télécharge-t-il rien quand le modèle est déjà dans Ollama ? Qu'est-ce que cela apporte pour un retour en arrière ?**
+
+_Ma réponse :_
+
+**2. Que se passe-t-il si `MODEL_SHA256` ne correspond pas au fichier téléchargé ? Le `.env` est-il modifié ?**
+
+_Ma réponse :_
+
+**3. Le modèle est créé sous le nom `eps-assistant:v1`, et non `eps-assistant`. Pourquoi est-ce utile ?**
+
+_Ma réponse :_
+
+## Partie 5 — Déploiement de v1 par le pipeline
+
+**Étape « Déployer le modèle » dépliée** :
+
+> 📸 _capture ici_
+
+**En-tête de l'interface (« eps-assistant:v1 »)** :
+
+> 📸 _capture ici_
+
+## Partie 6 — Publication de la version v2
+
+**Voie choisie** : _A (mon modèle entraîné dans Colab) ou B (modèle de l'enseignant)_
+
+Sortie de `aws s3 ls`, avec les deux versions :
+
+```
+(coller ici la sortie)
+```
+
+## Partie 7 — Déploiement de v2, puis retour arrière
+
+**Journal du premier déploiement de v2** (téléchargement, puis `OK`) :
+
+> 📸 _capture ici_
+
+**Journal du retour à v1** (« Déjà présent dans Ollama : rien à télécharger ») :
+
+> 📸 _capture ici_
+
+**L'interface avec ma v2** :
+
+> 📸 _capture ici_
+
+## Partie 8 — Interface personnalisée
+
+**Avant** (capture à prendre AVANT toute modification) :
+
+> 📸 _capture ici_
+
+**Après** :
+
+> 📸 _capture ici_
+
+**Journal du test en échec** (`test_page_accueil`, 8.5) :
+
+> 📸 _capture ici_
+
+**Ma modification personnelle** (8.6) : _à décrire en une phrase_
+
+## Partie 9 — Questions de synthèse
+
+**1. Pourquoi le fichier du modèle n'est-il pas dans le dépôt Git ? Qu'est-ce qui y est à la place ?**
+
+_Ma réponse :_
+
+**2. À quoi sert l'empreinte SHA-256 ? Que se passerait-il si quelqu'un remplaçait le fichier dans S3 sans changer `deploy/modele.env` ?**
+
+_Ma réponse :_
+
+**3. Pour envoyer un modèle depuis Colab, l'étape 10 du notebook fait générer une URL d'envoi dans CloudShell, plutôt que de coller des identifiants AWS dans Colab. Pourquoi ?**
+
+_Ma réponse :_
+
+**4. Le chemin S3 contient déjà la version (`v1`, `v2`). À quoi sert alors le versionnage du bucket ?**
+
+_Ma réponse :_
+
+**5. Pourquoi le retour à v1 a-t-il été si rapide ? Que faudrait-il prévoir si l'on déployait 20 versions successives ?**
+
+_Ma réponse :_
+
+---
+
+# Bonus
+
+_Facultatif : supprimer les sections non réalisées avant de rendre._
+
+## Bonus A (partie 10) — Bascule directe entre v1 et v2
+
+**Question posée aux deux modèles** : _à compléter_
+
+**Réponse signée v1** :
+
+> 📸 _capture ici_
+
+**Réponse signée v2** :
+
+> 📸 _capture ici_
+
+**Quel modèle était en service après le dernier commit (10.5), et pourquoi ?**
+
+_Ma réponse :_
+
+**Pourquoi préfère-t-on, en production, la bascule par commit à la bascule directe ?**
+
+_Ma réponse :_
+
+## Bonus B — Preuve de mon fine-tuning dans Colab
+
+**Sujet de mon assistant** : _à compléter_
+
+**Notebook exécuté** : déposé dans le dossier `rendu/`
+
+**1. Empreinte `MODEL_SHA256` de ma v2** :
+
+```
+(coller ici l'empreinte)
+```
+
+**2. Date de dépôt dans S3** (`list-object-versions`) :
+
+> 📸 _capture ici_
+
+**3. Étape « Déployer le modèle » de la partie 7**, avec la ligne `/opt/llm/.modele-en-cours.gguf: OK` :
+
+> 📸 _capture ici_
+
+**4. L'interface répond à une question sur mon sujet**, avec « NOM:v2 » dans l'en-tête :
+
+> 📸 _capture ici_
