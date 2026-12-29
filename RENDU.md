@@ -134,53 +134,60 @@ Il faudra corriger les données, réentraîner le modèle, puis le réinstaller.
 Pour **éviter cela**, on peut utiliser le **RAG** : on modifie seulement un document, et le modèle le lit au moment de la question.
 
 ## Étape 5 — Lab 7 : RAG
+### Questions de la tâche 1 (lecture de `app/main.py`)
+
+Ouvrez app/main.py et repérez les fonctions lire_passages, rechercher et consigne. Répondez :
+
+**Quelle opération mathématique mesure la proximité entre la question et un passage ?**
+
+C'est le produit scalaire entre deux vecteurs normalisés, donc la similarité cosinus.
+
+**À quel endroit les passages sont-ils ajoutés aux messages envoyés au modèle ?**
+
+Ils sont ajoutés au prompt système, avant la question de l'utilisateur.
+
+**Que se passe-t-il si aucun passage ne dépasse le seuil ?**
+
+Aucun passage n'est envoyé au modèle. Il répond avec ses connaissances générales.
 
 **Une réponse avec sa ligne « Sources »** (tâche 5) :
 
-> 📸 _capture ici_
+<img width="1919" height="972" alt="image" src="https://github.com/user-attachments/assets/290bd742-31dd-4a54-9809-ec2e0d23c90f" />
+
 
 **Mes quatre rappels** (tâche 6) :
 
 | Modèle | Sans RAG | Avec RAG |
 | --- | --- | --- |
-| `llama3.2:3b` (origine) | … % | … % |
-| `eps-assistant` (affiné) | … % | … % |
+| `llama3.2:3b` (origine) | 32,2 % | 76,6 % |
+| `eps-assistant` (affiné) | 100 % | 100 % |
+
+<img width="1113" height="222" alt="image" src="https://github.com/user-attachments/assets/c8d3d7ba-c670-4242-9afe-b376703b6f55" />
+
+<img width="1096" height="367" alt="image" src="https://github.com/user-attachments/assets/303dce7b-86bd-47bd-9260-1eb6e9c5ae61" />
 
 **Réponse sur la session TEF Canada**, après le commit de `connaissances.md` (tâche 7) :
 
-> 📸 _capture ici_
+<img width="1919" height="976" alt="image" src="https://github.com/user-attachments/assets/46b008bd-1838-418c-a27d-9f9bc56b92c2" />
 
-### Questions de la tâche 1 (lecture de `app/main.py`)
-
-**1. Quelle opération mathématique mesure la proximité entre la question et un passage ?**
-
-_Ma réponse :_
-
-**2. À quel endroit les passages sont-ils ajoutés aux messages envoyés au modèle ?**
-
-_Ma réponse :_
-
-**3. Que se passe-t-il si aucun passage ne dépasse le seuil ?**
-
-_Ma réponse :_
 
 ### Questions de synthèse du Lab 7
 
 **1. Comparez le fine-tuning du Lab 6 et le RAG : que faut-il refaire quand les frais changent ? Lequel des deux permet de citer ses sources ?**
 
-_Ma réponse :_
+Avec le fine-tuning, il faut corriger les données, réentraîner le modèle et le réinstaller. Avec le RAG, il suffit de modifier le fichier connaissances.md. Seul le RAG permet de citer ses sources, car on sait quels passages ont été utilisés.
 
 **2. À quoi sert le seuil de 0,45 ? Que se passerait-il avec un seuil de 0 ? Avec un seuil de 0,9 ?**
 
-_Ma réponse :_
+Il sert à garder seulement les passages assez proches de la question. Avec un seuil de 0, l'application donnerait toujours 3 passages, même sans rapport, et le modèle pourrait se tromper. Avec 0,9, presque aucun passage ne serait gardé : le modèle répondrait sans le document et pourrait inventer.
 
 **3. L'application ne cherche qu'à partir de la dernière question. Que se passe-t-il si l'on demande « Combien coûte le cycle ingénieur ? », puis « Et pour un étudiant étranger ? » ? Comment l'améliorer ?**
 
-_Ma réponse :_
+L'application cherche seulement avec « Et pour un étudiant étranger ? ». Cette phrase ne dit pas qu'on parle du prix du cycle ingénieur, donc elle peut trouver de mauvais passages. Pour améliorer, il faut chercher aussi avec la question d'avant.
 
 **4. Demandez « Est-ce qu'il y a un internat à l'EPS ? ». Aucun passage n'en parle, et pourtant le modèle peut inventer. Pourquoi la consigne ne suffit-elle pas ?**
 
-_Ma réponse :_
+Un modèle de langage génère les mots les plus probables, il ne vérifie pas si c'est vrai. La consigne est un conseil, pas une règle obligatoire. La recherche peut aussi donner des passages proches, mais sans la réponse, et le modèle invente à partir d'eux.
 
 ---
 
