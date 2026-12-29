@@ -1,15 +1,15 @@
 # RENDU — Évaluation LLM Lab
 
 - **Nom et prénom** : Rihab BEN HANIA
-- **Classe** : _à compléter_
+- **Classe** : DS-G1
 - **Matière** : Déploiement de modèle IA
 - **Dépôt** : https://github.com/rihab-benhania/llm-lab
 - **Voie choisie en partie 6** : _A ou B, à compléter_
 
 ## Suivi
 
-- [ ] Étape 1 — Repartir de zéro
-- [ ] Étape 2 — Lab 4 : CloudFormation
+- [*] Étape 1 — Repartir de zéro
+- [*] Étape 2 — Lab 4 : CloudFormation
 - [ ] Étape 3 — Lab 5 : pipeline CI/CD
 - [ ] Étape 4 — Lab 6 : modèle affiné
 - [ ] Étape 5 — Lab 7 : RAG
@@ -29,41 +29,41 @@
 
 Sortie des trois commandes de vérification (1.4) :
 
-```
-(coller ici la sortie)
-```
+<img width="1036" height="154" alt="image" src="https://github.com/user-attachments/assets/65bd55a2-fe10-4a0d-b8ca-504a7ec5af82" />
+
+
 
 ## Étape 2 — Lab 4 : CloudFormation
 
 **Sortie de `describe-stacks`** (tâche 1) :
 
-```
-(coller ici la sortie : InstanceId et Url)
-```
+<img width="1280" height="184" alt="image" src="https://github.com/user-attachments/assets/c12dfb78-bcbf-4330-afa7-128cbaab816a" />
+
 
 **L'interface répond à une question** (tâche 2) :
+<img width="1919" height="972" alt="image" src="https://github.com/user-attachments/assets/e075cfee-9735-4399-b469-3ea41232399d" />
 
-> 📸 _capture ici_
 
 ### Question de la tâche 3
 
 **1. Dans `UserData`, à quoi sert la ligne `until docker compose exec -T ollama ollama list; do sleep 2; done` ?**
 
-_Ma réponse :_
+Cette ligne sert à **attendre qu'Ollama soit complètement démarré et prêt à répondre**. Elle lance ollama list toutes les 2 secondes jusqu'à ce que la commande réussisse. Sans elle, le script essaierait de télécharger le modèle trop tôt et la commande échouerait.
 
 ### Questions de synthèse du Lab 4
 
 **1. Le modèle ne crée aucun rôle IAM. Pourquoi, dans le Learner Lab ?**
 
-_Ma réponse :_
+Le **Learner Lab**(compte AWS pour étudiants) ne nous donne pas le droit de créer des rôles IAM. Le fichier réutilise donc un profil déjà fourni, LabInstanceProfile, lié au rôle **LabRole**, qui donne à l'instance les droits nécessaires
 
 **2. Le code d'accès est déclaré `NoEcho`. Que cache cette option, et que ne cache-t-elle pas ? (Indice : `sudo cat /opt/llm/.env` sur l'instance.)**
 
-_Ma réponse :_
+**NoEcho** masque le code d'accès dans CloudFormation : la console et les commandes affichent des étoiles **** . Mais il ne chiffre rien : sur l'instance, le code est écrit en clair dans /opt/llm/.env
 
 **3. Citez deux avantages d'une pile par rapport à une installation faite à la main.**
 
-_Ma réponse :_
+Elle est **reproductible** : une seule commande recrée la même installation, sans oublier d'étape.
+Elle est **facile à modifier et à supprimer** : on change un paramètre, ou on supprime toutes ses ressources d'un coup.
 
 ## Étape 3 — Lab 5 : pipeline CI/CD
 
