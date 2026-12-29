@@ -4,8 +4,8 @@
 - **Classe** : DS-G1
 - **Matière** : Déploiement de modèle IA
 - **Dépôt** : https://github.com/rihab-benhania/llm-lab
-- **Voie choisie en partie 6** : _A ou B, à compléter_
-
+- **Voie choisie en partie 6** : A, mon modèle entraîné dans Colab
+  
 ## Suivi
 
 - [x] Étape 1 — Repartir de zéro
@@ -15,7 +15,7 @@
 - [x] Étape 5 — Lab 7 : RAG
 - [x] Parties 1 et 2 — Registre S3 et modèle v1
 - [x] Parties 3 à 5 — Déploiement de v1 par le pipeline
-- [ ] Parties 6 et 7 — Version v2 et retour arrière
+- [x] Parties 6 et 7 — Version v2 et retour arrière
 - [ ] Partie 8 — Interface personnalisée
 - [ ] Partie 9 — Questions de synthèse
 - [ ] Bonus A (facultatif)
@@ -253,15 +253,18 @@ Dans cette partie, j'ai entraîné mon propre modèle sur la cuisine tunisienne 
 
 **Journal du premier déploiement de v2** (téléchargement, puis `OK`) :
 
-> 📸 _capture ici_
-
-**Journal du retour à v1** (« Déjà présent dans Ollama : rien à télécharger ») :
-
-> 📸 _capture ici_
+<img width="1919" height="967" alt="image" src="https://github.com/user-attachments/assets/156015e1-1b3f-4d49-8362-f9d7d27c72b6" />
 
 **L'interface avec ma v2** :
 
-> 📸 _capture ici_
+<img width="1919" height="965" alt="image" src="https://github.com/user-attachments/assets/fd009540-5af5-45ff-9de7-878a56be5def" />
+
+
+**Journal du retour à v1** (« Déjà présent dans Ollama : rien à télécharger ») :
+
+<img width="1919" height="961" alt="image" src="https://github.com/user-attachments/assets/3c72e04f-86aa-41f3-8bf8-a6ced91e036d" />
+
+<img width="1914" height="964" alt="image" src="https://github.com/user-attachments/assets/09c91c7f-8fc8-437b-a494-57db5b1dfba1" />
 
 ## Partie 8 — Interface personnalisée
 
