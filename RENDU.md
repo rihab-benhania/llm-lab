@@ -8,9 +8,9 @@
 
 ## Suivi
 
-- [*] Étape 1 — Repartir de zéro
-- [*] Étape 2 — Lab 4 : CloudFormation
-- [ ] Étape 3 — Lab 5 : pipeline CI/CD
+- [x] Étape 1 — Repartir de zéro
+- [x] Étape 2 — Lab 4 : CloudFormation
+- [x] Étape 3 — Lab 5 : pipeline CI/CD
 - [ ] Étape 4 — Lab 6 : modèle affiné
 - [ ] Étape 5 — Lab 7 : RAG
 - [ ] Parties 1 et 2 — Registre S3 et modèle v1
@@ -66,28 +66,36 @@ Elle est **reproductible** : une seule commande recrée la même installation, s
 Elle est **facile à modifier et à supprimer** : on change un paramètre, ou on supprime toutes ses ressources d'un coup.
 
 ## Étape 3 — Lab 5 : pipeline CI/CD
+<img width="1919" height="1022" alt="image" src="https://github.com/user-attachments/assets/948c8dc7-914d-470a-89a0-e914c7e5eab6" />
 
 **Historique de l'onglet Actions**, avec l'exécution rouge de la tâche 4 et les exécutions vertes :
+<img width="1919" height="972" alt="image" src="https://github.com/user-attachments/assets/6a57eb17-0a08-4c45-96a7-9ac501ad1e9a" />
 
-> 📸 _capture ici_
 
 **Détail de l'exécution rouge** (`test` en échec, `deploy` ignoré) :
 
-> 📸 _capture ici_
+<img width="1901" height="985" alt="image" src="https://github.com/user-attachments/assets/f1e1a61a-cf51-44f0-a212-e84ad45c3819" />
+
+==> **Je remet 4000, le pipeline repasse au vert et déploie une nouvelle version.**
+
+<img width="1888" height="770" alt="image" src="https://github.com/user-attachments/assets/1a4817fd-6a02-49ff-9def-f68f850d6abd" />
+
+<img width="1919" height="551" alt="image" src="https://github.com/user-attachments/assets/254ef11c-3c72-491d-9339-3c10d6227b72" />
 
 ### Questions de synthèse du Lab 5
 
 **1. Quelle étape du pipeline est de l'intégration continue, laquelle du déploiement continu ?**
 
-_Ma réponse :_
+L'intégration continue (CI) est l'étape test : elle vérifie le code à chaque commit. Le déploiement continu (CD) est l'étape deploy : elle construit l'image et met la nouvelle version en ligne.
 
 **2. Pourquoi ne pas avoir collé les identifiants AWS du Learner Lab dans les secrets GitHub ?**
 
-_Ma réponse :_
+Parce qu'ils sont temporaires : ils changent à chaque session du Learner Lab. En plus, c'est un risque s'ils sont volés. On n'en a pas besoin, car le runner est sur l'instance et utilise déjà le rôle LabRole.
 
 **3. La dernière étape interroge `/api/health`. Que se passerait-il sans elle si le conteneur ne démarrait pas ?**
 
-_Ma réponse :_
+<img width="1115" height="240" alt="image" src="https://github.com/user-attachments/assets/ff9bcea3-b5e5-43a4-ad0c-db494e408b6e" />
+Le pipeline pourrait être vert alors que le site ne marche pas. On croirait que le déploiement a réussi. Avec cette étape, le pipeline devient rouge et on voit le problème tout de suite.
 
 ## Étape 4 — Lab 6 : modèle affiné
 
