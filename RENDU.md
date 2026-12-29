@@ -197,17 +197,16 @@ Un modèle de langage génère les mots les plus probables, il ne vérifie pas s
 
 Sortie de `get-bucket-versioning` :
 
-```
-(coller ici la sortie)
-```
+<img width="912" height="224" alt="image" src="https://github.com/user-attachments/assets/7b74ac16-aa3c-419d-a370-659b81d05dc6" />
+
+Dans cette partie, on crée un espace de stockage S3 avec le versionnage activé, pour garder nos modèles en sécurité en dehors de l'instance et pouvoir retrouver les anciennes versions.
 
 ## Partie 2 — Publication de la version v1
 
 Sortie de `aws s3 ls` :
+<img width="1098" height="129" alt="image" src="https://github.com/user-attachments/assets/ca4b9211-bedb-4012-ab8a-a0c51676c07b" />
 
-```
-(coller ici la sortie)
-```
+Dans cette partie, on vérifie l'empreinte du modèle de l'école, puis on le range dans S3 sous le nom eps-assistant/v1, pour que le pipeline puisse le télécharger et l'installer automatiquement.
 
 ## Partie 4 — Questions sur le script de déploiement
 
