@@ -241,13 +241,13 @@ Pour savoir quelle version est utilisée et garder plusieurs versions en même t
 
 ## Partie 6 — Publication de la version v2
 
-**Voie choisie** : _A (mon modèle entraîné dans Colab) ou B (modèle de l'enseignant)_
+**Voie choisie** : A, mon modèle entraîné dans Colab.
 
 Sortie de `aws s3 ls`, avec les deux versions :
 
-```
-(coller ici la sortie)
-```
+<img width="1200" height="57" alt="image" src="https://github.com/user-attachments/assets/cdbebc3f-5099-4278-9d82-9ce3e019d2fc" />
+
+Dans cette partie, j'ai entraîné mon propre modèle sur la cuisine tunisienne dans Colab, puis je l'ai rangé dans S3 comme version v2, pour avoir deux modèles différents à déployer.
 
 ## Partie 7 — Déploiement de v2, puis retour arrière
 
