@@ -16,7 +16,7 @@
 - [x] Parties 1 et 2 — Registre S3 et modèle v1
 - [x] Parties 3 à 5 — Déploiement de v1 par le pipeline
 - [x] Parties 6 et 7 — Version v2 et retour arrière
-- [ ] Partie 8 — Interface personnalisée
+- [x] Partie 8 — Interface personnalisée
 - [ ] Partie 9 — Questions de synthèse
 - [ ] Bonus A (facultatif)
 - [ ] Bonus B (facultatif, voie A seulement)
@@ -268,19 +268,25 @@ Dans cette partie, j'ai entraîné mon propre modèle sur la cuisine tunisienne 
 
 ## Partie 8 — Interface personnalisée
 
-**Avant** (capture à prendre AVANT toute modification) :
+**Avant** (capture AVANT toute modification) :
 
-> 📸 _capture ici_
-
-**Après** :
-
-> 📸 _capture ici_
+<img width="1919" height="970" alt="image" src="https://github.com/user-attachments/assets/d26a77a5-c134-4bc4-9724-6c88197e378b" />
 
 **Journal du test en échec** (`test_page_accueil`, 8.5) :
 
-> 📸 _capture ici_
+<img width="1917" height="966" alt="image" src="https://github.com/user-attachments/assets/9782d866-87ec-4a25-af7b-0755407a9465" />
 
-**Ma modification personnelle** (8.6) : _à décrire en une phrase_
+
+**Ma modification personnelle** (8.6) :
+
+Le test a échoué, car il cherchait « LLM Lab » dans la page alors que j'ai changé le titre en « Assistant de Rihab ». J'ai mis à jour le test, et le pipeline est redevenu vert.
+
+
+**Après** :
+
+<img width="1919" height="1023" alt="image" src="https://github.com/user-attachments/assets/24eac8ba-e287-4316-9b1d-d5f927fcdcad" />
+
+
 
 ## Partie 9 — Questions de synthèse
 
