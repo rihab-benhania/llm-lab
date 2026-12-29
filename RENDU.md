@@ -11,7 +11,7 @@
 - [x] Étape 1 — Repartir de zéro
 - [x] Étape 2 — Lab 4 : CloudFormation
 - [x] Étape 3 — Lab 5 : pipeline CI/CD
-- [ ] Étape 4 — Lab 6 : modèle affiné
+- [x] Étape 4 — Lab 6 : modèle affiné
 - [ ] Étape 5 — Lab 7 : RAG
 - [ ] Parties 1 et 2 — Registre S3 et modèle v1
 - [ ] Parties 3 à 5 — Déploiement de v1 par le pipeline
@@ -98,34 +98,40 @@ Parce qu'ils sont temporaires : ils changent à chaque session du Learner Lab. E
 Le pipeline pourrait être vert alors que le site ne marche pas. On croirait que le déploiement a réussi. Avec cette étape, le pipeline devient rouge et on voit le problème tout de suite.
 
 ## Étape 4 — Lab 6 : modèle affiné
+avant le fine-tuning 
+<img width="1919" height="968" alt="image" src="https://github.com/user-attachments/assets/4653495f-a5d5-4666-b485-187ad33954ed" />
 
 **En-tête « eps-assistant · modèle prêt »** :
 
-> 📸 _capture ici_
+<img width="1919" height="971" alt="image" src="https://github.com/user-attachments/assets/f318ed60-865d-415d-b76c-73d6ea1804c2" />
+
 
 **Les deux lignes de rappel** (tâche 5) :
 
-```
-(coller ici les deux lignes de evaluer.py)
-```
+<img width="1197" height="178" alt="image" src="https://github.com/user-attachments/assets/c6edd46b-4cc6-4475-93ba-61eaded0385d" />
+
+**Chercher Limites**
+<img width="1919" height="968" alt="image" src="https://github.com/user-attachments/assets/641c29f7-2aa6-4876-97bd-05cfb333c93c" />
+
 
 ### Questions de synthèse du Lab 6
 
 **1. Pourquoi évaluer sur des formulations différentes de celles de l'entraînement ?**
 
-_Ma réponse :_
+Pour vérifier que le modèle a vraiment appris l'information, et pas seulement mémorisé la question par cœur. Les vrais utilisateurs posent leurs questions de plusieurs façons
 
 **2. Le modèle affiné pèse 2 Go, comme le modèle de base, et répond à la même vitesse. Pourquoi ?**
 
-_Ma réponse :_
+Le fine-tuning change les valeurs des paramètres, pas leur nombre. Le modèle garde la même structure et la même compression, donc la même taille et la même vitesse.
 
 **3. Où sont rangés le modèle et le choix du modèle : dans l'image ECR, sur le disque de l'instance, ou dans le dépôt GitHub ? Que se passe-t-il si la pile CloudFormation est recréée ?**
 
-_Ma réponse :_
+Les deux sont sur le disque de l'instance : le modèle dans Ollama, et son choix dans le fichier /opt/llm/.env. Ils ne sont ni dans l'image ECR, ni dans GitHub. Si la pile est recréée, on les perd : le site revient à llama3.2:3b et il faut refaire l'installation
 
 **4. Les frais changeront l'an prochain. Que faudra-t-il refaire ? Citez une approche qui éviterait de réentraîner le modèle.**
 
-_Ma réponse :_
+Il faudra corriger les données, réentraîner le modèle, puis le réinstaller. 
+Pour **éviter cela**, on peut utiliser le **RAG** : on modifie seulement un document, et le modèle le lit au moment de la question.
 
 ## Étape 5 — Lab 7 : RAG
 
