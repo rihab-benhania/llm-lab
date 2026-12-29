@@ -17,9 +17,9 @@
 - [x] Parties 3 à 5 — Déploiement de v1 par le pipeline
 - [x] Parties 6 et 7 — Version v2 et retour arrière
 - [x] Partie 8 — Interface personnalisée
-- [ ] Partie 9 — Questions de synthèse
+- [x] Partie 9 — Questions de synthèse
 - [ ] Bonus A (facultatif)
-- [ ] Bonus B (facultatif, voie A seulement)
+- [x] Bonus B (voie A)
 
 ---
 
@@ -276,11 +276,10 @@ Dans cette partie, j'ai entraîné mon propre modèle sur la cuisine tunisienne 
 
 <img width="1917" height="966" alt="image" src="https://github.com/user-attachments/assets/9782d866-87ec-4a25-af7b-0755407a9465" />
 
-
-**Ma modification personnelle** (8.6) :
-
 Le test a échoué, car il cherchait « LLM Lab » dans la page alors que j'ai changé le titre en « Assistant de Rihab ». J'ai mis à jour le test, et le pipeline est redevenu vert.
 
+
+**Ma modification personnelle** (8.6) :
 
 **Après** :
 
@@ -292,29 +291,28 @@ Le test a échoué, car il cherchait « LLM Lab » dans la page alors que j'ai c
 
 **1. Pourquoi le fichier du modèle n'est-il pas dans le dépôt Git ? Qu'est-ce qui y est à la place ?**
 
-_Ma réponse :_
+Parce qu'il pèse 2 Go, c'est trop lourd pour Git. À la place, on met le fichier modele.env, qui contient son nom, sa version, son adresse dans S3 et son empreinte.
 
 **2. À quoi sert l'empreinte SHA-256 ? Que se passerait-il si quelqu'un remplaçait le fichier dans S3 sans changer `deploy/modele.env` ?**
 
-_Ma réponse :_
+Elle vérifie que le fichier est le bon et qu'il n'a pas été modifié. Si quelqu'un remplace le fichier dans S3, l'empreinte ne correspond plus : au téléchargement, le script s'arrête et le site garde l'ancien modèle
 
 **3. Pour envoyer un modèle depuis Colab, l'étape 10 du notebook fait générer une URL d'envoi dans CloudShell, plutôt que de coller des identifiants AWS dans Colab. Pourquoi ?**
 
-_Ma réponse :_
+C'est plus sûr : l'URL permet d'envoyer un seul fichier, à un seul endroit, pendant une heure. Avec les identifiants AWS, quelqu'un pourrait accéder à tout le compte.
 
 **4. Le chemin S3 contient déjà la version (`v1`, `v2`). À quoi sert alors le versionnage du bucket ?**
 
-_Ma réponse :_
+Il protège contre les erreurs. Si on remplace ou supprime v1/model.gguf par accident, S3 garde l'ancien fichier et on peut le récupérer.
 
 **5. Pourquoi le retour à v1 a-t-il été si rapide ? Que faudrait-il prévoir si l'on déployait 20 versions successives ?**
 
-_Ma réponse :_
+Parce que v1 est déjà dans Ollama : il n'y a rien à télécharger. Avec 20 versions, il faudrait environ 40 Go, alors que le disque fait 30 Go. Il faut donc supprimer les anciennes versions de l'instance et les garder dans S3.
 
 ---
 
 # Bonus
 
-_Facultatif : supprimer les sections non réalisées avant de rendre._
 
 ## Bonus A (partie 10) — Bascule directe entre v1 et v2
 
@@ -338,24 +336,19 @@ _Ma réponse :_
 
 ## Bonus B — Preuve de mon fine-tuning dans Colab
 
-**Sujet de mon assistant** : _à compléter_
+**Notebook exécuté** : [rendu/fine_tuning_assistant_cuisine.ipynb](rendu/fine_tuning_assistant_cuisine.ipynb)
 
-**Notebook exécuté** : déposé dans le dossier `rendu/`
+**1. Empreinte `MODEL_SHA256` de ma v2** : `1c143e417d090128ea70376aabb5ab8701bf99c6e6d9043258025e9699c75b09`
 
-**1. Empreinte `MODEL_SHA256` de ma v2** :
+**2. Date de dépôt dans S3** :
 
-```
-(coller ici l'empreinte)
-```
+<img width="1912" height="147" alt="image" src="https://github.com/user-attachments/assets/a2e48717-f22f-49ea-837e-fd62861e70d5" />
 
-**2. Date de dépôt dans S3** (`list-object-versions`) :
 
-> 📸 _capture ici_
+**3. Étape « Déployer le modèle » de la partie 7** :
 
-**3. Étape « Déployer le modèle » de la partie 7**, avec la ligne `/opt/llm/.modele-en-cours.gguf: OK` :
+<img width="1919" alt="Déploiement de v2" src="https://github.com/user-attachments/assets/156015e1-1b3f-4d49-8362-f9d7d27c72b6" />
 
-> 📸 _capture ici_
+**4. L'interface répond sur mon sujet, la cuisine tunisienne** :
 
-**4. L'interface répond à une question sur mon sujet**, avec « NOM:v2 » dans l'en-tête :
-
-> 📸 _capture ici_
+<img width="1919" alt="Interface avec assistant-cuisine:v2" src="https://github.com/user-attachments/assets/fd009540-5af5-45ff-9de7-878a56be5def" />
