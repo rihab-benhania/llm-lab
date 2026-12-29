@@ -12,9 +12,9 @@
 - [x] Étape 2 — Lab 4 : CloudFormation
 - [x] Étape 3 — Lab 5 : pipeline CI/CD
 - [x] Étape 4 — Lab 6 : modèle affiné
-- [ ] Étape 5 — Lab 7 : RAG
-- [ ] Parties 1 et 2 — Registre S3 et modèle v1
-- [ ] Parties 3 à 5 — Déploiement de v1 par le pipeline
+- [x] Étape 5 — Lab 7 : RAG
+- [x] Parties 1 et 2 — Registre S3 et modèle v1
+- [x] Parties 3 à 5 — Déploiement de v1 par le pipeline
 - [ ] Parties 6 et 7 — Version v2 et retour arrière
 - [ ] Partie 8 — Interface personnalisée
 - [ ] Partie 9 — Questions de synthèse
@@ -208,29 +208,36 @@ Sortie de `aws s3 ls` :
 
 Dans cette partie, on vérifie l'empreinte du modèle de l'école, puis on le range dans S3 sous le nom eps-assistant/v1, pour que le pipeline puisse le télécharger et l'installer automatiquement.
 
+## Partie 3 — Décrire le modèle dans le dépôt
+
+Dans cette partie, on écrit la description du modèle (nom, version, emplacement, empreinte) dans GitHub, car le fichier de 2 Go est trop lourd pour Git.
+
 ## Partie 4 — Questions sur le script de déploiement
 
 **1. Pourquoi le script ne télécharge-t-il rien quand le modèle est déjà dans Ollama ? Qu'est-ce que cela apporte pour un retour en arrière ?**
 
-_Ma réponse :_
+Parce que le modèle est déjà sur le serveur, donc le télécharger encore ne sert à rien. Pour revenir en arrière, c'est rapide : l'ancien modèle est toujours là, on le réactive simplement.
 
 **2. Que se passe-t-il si `MODEL_SHA256` ne correspond pas au fichier téléchargé ? Le `.env` est-il modifié ?**
 
-_Ma réponse :_
+Le script supprime le fichier téléchargé, affiche une erreur et s'arrête. Le pipeline devient rouge. Le .env n'est pas modifié, car il est changé seulement à la fin : le site continue avec l'ancien modèle.
 
 **3. Le modèle est créé sous le nom `eps-assistant:v1`, et non `eps-assistant`. Pourquoi est-ce utile ?**
 
-_Ma réponse :_
+Pour savoir quelle version est utilisée et garder plusieurs versions en même temps, comme v1 et v2. Une nouvelle version ne remplace pas l'ancienne, donc on peut revenir en arrière.
 
 ## Partie 5 — Déploiement de v1 par le pipeline
 
 **Étape « Déployer le modèle » dépliée** :
 
-> 📸 _capture ici_
+<img width="1919" height="977" alt="image" src="https://github.com/user-attachments/assets/1125acc5-2d78-4363-b6f5-f4fabd7facb9" />
+
+<img width="1919" height="949" alt="image" src="https://github.com/user-attachments/assets/eccbc85b-9ba5-47e2-beb0-7d361e85d4e9" />
 
 **En-tête de l'interface (« eps-assistant:v1 »)** :
 
-> 📸 _capture ici_
+<img width="1919" height="957" alt="image" src="https://github.com/user-attachments/assets/4235876a-197b-458c-918c-cbb998303632" />
+
 
 ## Partie 6 — Publication de la version v2
 
