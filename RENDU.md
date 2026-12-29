@@ -18,7 +18,7 @@
 - [x] Parties 6 et 7 — Version v2 et retour arrière
 - [x] Partie 8 — Interface personnalisée
 - [x] Partie 9 — Questions de synthèse
-- [ ] Bonus A (facultatif)
+- [x] Bonus A 
 - [x] Bonus B (voie A)
 
 ---
@@ -316,23 +316,27 @@ Parce que v1 est déjà dans Ollama : il n'y a rien à télécharger. Avec 20 ve
 
 ## Bonus A (partie 10) — Bascule directe entre v1 et v2
 
-**Question posée aux deux modèles** : _à compléter_
+**Question posée aux deux modèles** : C'est quoi le lablabi ?
 
 **Réponse signée v1** :
 
-> 📸 _capture ici_
+<img width="1919" height="1022" alt="image" src="https://github.com/user-attachments/assets/3bd7f4ba-91bf-4195-978c-c06e869e5592" />
+
+v1 invente (crème, parmesan), car il a été entraîné sur l'école, pas sur la cuisine.
 
 **Réponse signée v2** :
 
-> 📸 _capture ici_
+<img width="1919" height="1023" alt="image" src="https://github.com/user-attachments/assets/618ed6ef-c923-4e35-99e5-bcb497a899b7" />
+
+v2 donne la bonne réponse, car je l'ai entraîné sur la cuisine tunisienne.
 
 **Quel modèle était en service après le dernier commit (10.5), et pourquoi ?**
 
-_Ma réponse :_
+C'est v2 (`assistant-cuisine:v2`). Le pipeline lit le fichier `deploy/modele.env`, qui contient v2. Il a donc remplacé la bascule que j'avais faite à la main vers v1.
 
 **Pourquoi préfère-t-on, en production, la bascule par commit à la bascule directe ?**
 
-_Ma réponse :_
+Parce qu'on garde une trace : on sait qui a changé le modèle et quand. Le changement est aussi testé et vérifié par le pipeline, et on peut revenir en arrière facilement. Avec la bascule directe, il n'y a pas de trace, et le prochain commit l'annule.
 
 ## Bonus B — Preuve de mon fine-tuning dans Colab
 
